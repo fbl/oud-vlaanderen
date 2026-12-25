@@ -1,0 +1,10 @@
+{
+  "name": "heusden",
+  "private": true,
+  "scripts": {
+    "dev": "vite docs --open"
+  },
+  "devDependencies": {
+    "vite": "^8.4.6"
+  }
+}
