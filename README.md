@@ -2,6 +2,8 @@
 
 A web map that compares historical maps and aerial photos of Heusden (Destelbergen, Belgium) with the map of today.
 
+**Live site:** https://fbl.github.io/oud-vlaanderen/
+
 ## Run
 
 ```
@@ -18,7 +20,7 @@ The page opens at http://localhost:5173/. It needs an internet connection, becau
 - **Search:** zooms to an address or place in Flanders or Brussels.
 - **URL:** holds the view, opacities, time and search marker, so you can bookmark or share it.
 
-The full page is `docs/index.html`. It has no build step, so any static web host can serve it.
+The full page is `docs/index.html`. It has no build step. GitHub Pages serves it from `docs/`, and each push to `main` updates the live site.
 
 ## Data
 
