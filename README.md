@@ -1,8 +1,17 @@
 # Heusden through time
 
-A web map that compares historical maps and aerial photos of Heusden (Destelbergen, Belgium) with the map of today.
+A web map that compares historical maps and aerial photos of Heusden (Destelbergen, Belgium) with the map of today. The maps go from Ferraris (1777) to the most recent aerial photo, and there is also a relief layer and a water layer.
 
 **Live site:** https://fbl.github.io/oud-vlaanderen/
+
+## Use
+
+- **Layers:** drag a row to change its opacity. The other visible layer goes up when you drag one down.
+- **Help:** press `?` for a description of each layer. The ⓘ link in a row opens the official data page (in Dutch).
+- **Water:** click a stream or pond to see its name. The layer is visible from zoom level 14.
+- **Play:** fades through the maps from 1777 to today. Popp is skipped where it has no content.
+- **Search:** zooms to an address or place in Flanders or Brussels.
+- **URL:** holds the view, opacities, time and search marker, so you can bookmark or share it.
 
 ## Run
 
@@ -13,14 +22,12 @@ npm run dev
 
 The page opens at http://localhost:5173/. It needs an internet connection, because all maps load live.
 
-## Use
+## Develop
 
-- **Layers:** drag a row to change its opacity. The other visible layer goes up when you drag one down.
-- **Play:** fades through the maps from 1777 to today. Popp is skipped where it has no content.
-- **Search:** zooms to an address or place in Flanders or Brussels.
-- **URL:** holds the view, opacities, time and search marker, so you can bookmark or share it.
+The full page is `docs/index.html`. It uses [Leaflet](https://leafletjs.com/) and has no build step. GitHub Pages serves it from `docs/`, and each push to `main` updates the live site.
 
-The full page is `docs/index.html`. It has no build step. GitHub Pages serves it from `docs/`, and each push to `main` updates the live site.
+- **Add a layer:** add an entry to `LAYERS`. The row, the info link and the help text come from it.
+- **Tile loading:** a failed or stalled tile gets up to 4 attempts. The hidden layers load one by one, after the map is still and the visible layers are complete.
 
 ## Data
 
