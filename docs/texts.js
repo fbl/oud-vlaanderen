@@ -1,0 +1,125 @@
+// all visible text per language, `layers` has the ids of `LAYERS` as keys
+const TEXTS = {
+  nl: {
+    language: "Nederlands",
+    search: "Zoek een adres of plaats",
+    layers: "Layers",
+    openHelp: "Over de layers (?)",
+    close: "Sluiten",
+    intro: "Sleep over een layer om de opacity te veranderen. Druk op ▶ om de kaarten van 1777 tot vandaag in elkaar te laten overgaan. De ⓘ-links openen de officiële datapagina.",
+    contact: "Vragen of opmerkingen? Mail Frankie Bollaert:",
+    time: "Tijd",
+    play: "Afspelen",
+    pause: "Pauzeren",
+    loading: "Laden…",
+    dataPage: "Datapagina",
+    about: "Over",
+    credits: "Kaarten: <a href=\"https://www.vlaanderen.be/digitaal-vlaanderen\">Digitaal Vlaanderen</a>, Ferraris en Popp: KBR",
+    unnamedWater: "Water zonder naam",
+    placeNotFound: "Plaats niet gevonden in Vlaanderen of Brussel",
+    searchFailed: "Zoeken lukt nu niet, probeer het later opnieuw",
+    layer: {
+      water: {
+        name: "Water vandaag",
+        about: "Beken, grachten en vijvers uit het GRB, de gedetailleerde referentiekaart van Vlaanderen. Zichtbaar vanaf zoom level 14. Klik op het water om de naam te zien.",
+      },
+      map: {
+        name: "Kaart vandaag",
+        about: "De GRB-basiskaart, met gebouwen, percelen, wegen, spoorwegen en water. Ze is gemaakt voor schalen van 1:250 tot 1:5.000.",
+      },
+      photo: {
+        name: "Foto vandaag",
+        about: "De recentste luchtfoto's van elk deel van Vlaanderen, genomen in de winter, wanneer bomen minder verbergen. Eén pixel is 15 cm op de grond.",
+      },
+      photo1979: {
+        name: "Foto 1979-1990",
+        about: "Luchtfoto's in kleur uit de zomers van 1979 tot 1990. De precieze datum verschilt per gebied. Eén pixel is 1 m op de grond.",
+      },
+      photo1971: {
+        name: "Foto 1971",
+        about: "Luchtfoto's in zwart-wit uit de zomer van 1971. Eén pixel is 1 m op de grond.",
+      },
+      vandermaelen: {
+        name: "Vandermaelen ca. 1850",
+        about: "Topografische kaart van België op 1:20.000 door de Brusselse cartograaf Philippe Vandermaelen, gemaakt van 1846 tot 1854.",
+      },
+      popp: {
+        name: "Popp 1842-1879",
+        about: "Kadasterkaarten van Philippe-Christian Popp, met de percelen van elke gemeente op 1:1.250 tot 1:5.000. Voor sommige gebieden is er geen kaart.",
+      },
+      buurtwegen: {
+        name: "Buurtwegen ca. 1840",
+        about: "Atlas der Buurtwegen, opgemaakt door de wet van 10 april 1841. De atlas legde vast welke kleine wegen en voetwegen openbaar waren. De meeste detailplannen zijn op 1:2.500.",
+      },
+      ferraris: {
+        name: "Ferraris 1777",
+        about: "Met de hand getekende kaart van de Oostenrijkse Nederlanden op 1:11.520, gemaakt van 1771 tot 1778 onder leiding van generaal de Ferraris. Het is de eerste systematische kaart op grote schaal van het huidige België. De ligging is niet overal precies.",
+      },
+      relief: {
+        name: "Reliëf",
+        about: "Hillshade van de bodem, op basis van LiDAR-metingen van 2013 tot 2015, zonder gebouwen en bomen. De hoogtes zijn dubbel zo groot getekend, zodat oude grachten en dijken beter opvallen.",
+      },
+    },
+  },
+  en: {
+    language: "English",
+    search: "Find an address or place",
+    layers: "Layers",
+    openHelp: "About the layers (?)",
+    close: "Close",
+    intro: "Drag a layer row to change its opacity. Press ▶ to fade through the maps from 1777 to today. The ⓘ links open the official data page (in Dutch).",
+    contact: "Questions or remarks? Mail Frankie Bollaert:",
+    time: "Time",
+    play: "Play",
+    pause: "Pause",
+    loading: "Loading…",
+    dataPage: "Data page",
+    about: "About",
+    credits: "Maps: <a href=\"https://www.vlaanderen.be/digitaal-vlaanderen\">Digitaal Vlaanderen</a>, Ferraris and Popp: KBR",
+    unnamedWater: "Water without a name",
+    placeNotFound: "Place not found in Flanders or Brussels",
+    searchFailed: "Search is not available now",
+    layer: {
+      water: {
+        name: "Water today",
+        about: "Streams, ditches and ponds from the GRB, the detailed reference map of Flanders. Visible from zoom level 14. Click a shape to see its name.",
+      },
+      map: {
+        name: "Map today",
+        about: "The GRB base map, with buildings, parcels, roads, railways and water. It is made for scales from 1:250 to 1:5,000.",
+      },
+      photo: {
+        name: "Photo today",
+        about: "The most recent aerial photos for each part of Flanders, taken in winter, when trees hide less. One pixel is 15 cm on the ground.",
+      },
+      photo1979: {
+        name: "Photo 1979-1990",
+        about: "Color aerial photos from the summers of 1979 to 1990. The exact date is different for each area. One pixel is 1 m on the ground.",
+      },
+      photo1971: {
+        name: "Photo 1971",
+        about: "Black and white aerial photos from the summer of 1971. One pixel is 1 m on the ground.",
+      },
+      vandermaelen: {
+        name: "Vandermaelen c. 1850",
+        about: "Topographic map of Belgium at 1:20,000 by the Brussels cartographer Philippe Vandermaelen, made from 1846 to 1854.",
+      },
+      popp: {
+        name: "Popp 1842-1879",
+        about: "Cadastral maps by Philippe-Christian Popp, with the parcels of each municipality at 1:1,250 to 1:5,000. Some areas have no map.",
+      },
+      buurtwegen: {
+        name: "Buurtwegen c. 1840",
+        about: "Atlas of local roads, made because of the law of 10 April 1841. It recorded which small roads and footpaths were public. Most detail plans are at 1:2,500.",
+      },
+      ferraris: {
+        name: "Ferraris 1777",
+        about: "Hand-drawn map of the Austrian Netherlands at 1:11,520, made from 1771 to 1778 under General de Ferraris. It is the first systematic large-scale map of what is now Belgium. Positions can be inexact.",
+      },
+      relief: {
+        name: "Relief",
+        about: "Shaded ground surface from laser measurements of 2013 to 2015, without buildings and trees. Heights are drawn at twice their size, so old ditches and banks are easier to see.",
+      },
+    },
+  },
+};

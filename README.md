@@ -8,6 +8,7 @@ A web map that compares historical maps and aerial photos of Heusden (Destelberg
 
 - **Layers:** drag a row to change its opacity. The other visible layer goes up when you drag one down.
 - **Help:** press `?` for a description of each layer. The ⓘ link in a row opens the official data page (in Dutch).
+- **Language:** Dutch by default. The link below the layers changes to English (`?lang=en`).
 - **Water:** click a stream or pond to see its name. The layer is visible from zoom level 14.
 - **Play:** fades through the maps from 1777 to today. Popp is skipped where it has no content.
 - **Search:** zooms to an address or place in Flanders or Brussels.
@@ -24,9 +25,10 @@ The page opens at http://localhost:5173/. It needs an internet connection, becau
 
 ## Develop
 
-The full page is `docs/index.html`. It uses [Leaflet](https://leafletjs.com/) and has no build step. GitHub Pages serves it from `docs/`, and each push to `main` updates the live site.
+The page is `docs/index.html`, and its text is in `docs/texts.js`. It uses [Leaflet](https://leafletjs.com/) and has no build step. GitHub Pages serves it from `docs/`, and each push to `main` updates the live site.
 
-- **Add a layer:** add an entry to `LAYERS`. The row, the info link and the help text come from it.
+- **Add a layer:** add an entry to `LAYERS`, and its name and description to each language in `TEXTS`.
+- **Add a language:** add an entry to `TEXTS`. The link to it appears automatically.
 - **Tile loading:** a failed or stalled tile gets up to 4 attempts. The hidden layers load one by one, after the map is still and the visible layers are complete.
 
 ## Data

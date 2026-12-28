@@ -1,11 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="nl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Oud Vlaanderen</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="texts.js"></script>
 <style>
   html, body, #map { height: 100%; margin: 0; }
   #map { background: #ece5d3; }
@@ -48,7 +49,8 @@
     background: #fbf8f0; color: inherit; font: inherit; box-shadow: 0 1px 6px #0005;
   }
 
-  #open-help { display: block; width: 100%; height: 30px; padding: 0 12px; border: 0; border-top: 1px solid #e5dece; background: none; color: #1f5f7a; font: inherit; text-align: left; cursor: pointer; }
+  #links { display: flex; align-items: center; gap: 12px; height: 30px; padding: 0 12px; border-top: 1px solid #e5dece; }
+  #open-help { flex: 1; padding: 0; border: 0; background: none; color: #1f5f7a; font: inherit; text-align: left; cursor: pointer; }
   #help {
     box-sizing: border-box; width: min(640px, calc(100% - 24px)); max-height: calc(100% - 48px); padding: 20px 24px;
     border: 0; border-radius: 6px; background: #fbf8f0; color: inherit; font-size: 14px; line-height: 1.5;
@@ -70,19 +72,22 @@
 <body>
 <div id="map"></div>
 <form id="search">
-  <input id="place" type="text" list="places" placeholder="Find an address or place" aria-label="Find an address or place" autocomplete="off" required>
+  <input id="place" type="text" list="places" autocomplete="off" required>
   <datalist id="places"></datalist>
 </form>
-<details id="layers" open><summary>Layers</summary><button id="open-help">About the layers (?)</button></details>
+<details id="layers" open>
+  <summary data-text="layers"></summary>
+  <div id="links"><button id="open-help" data-text="openHelp"></button></div>
+</details>
 <dialog id="help" closedby="any" aria-labelledby="help-title">
-  <form method="dialog"><button>Close</button></form>
+  <form method="dialog"><button data-text="close"></button></form>
   <h2 id="help-title">Oud Vlaanderen</h2>
-  <p>Drag a layer row to change its opacity. Press play to fade through the maps from 1777 to today. The ⓘ links open the official data page (in Dutch).</p>
-  <p>Questions or remarks? Mail Frankie Bollaert: <a href="mailto:fbollaert@gmail.com">fbollaert@gmail.com</a></p>
+  <p data-text="intro"></p>
+  <p><span data-text="contact"></span> <a href="mailto:fbollaert@gmail.com">fbollaert@gmail.com</a></p>
 </dialog>
 <div id="timeline">
-  <button id="play" aria-label="Play">▶</button>
-  <input id="time" type="range" min="0" step="any" value="0" aria-label="Time">
+  <button id="play"></button>
+  <input id="time" type="range" min="0" step="any" value="0">
   <span id="year"></span>
 </div>
 
@@ -95,6 +100,13 @@ const DEFAULT_STATE = "view=15/51.0275/3.8&ferraris=100";
 const TILE_ATTEMPTS = 4;
 const TILE_TIMEOUT_MS = 20000;
 const SETTLE_MS = 300;
+
+const requestedLanguage = new URLSearchParams(location.search).get("lang");
+const LANGUAGE = Object.hasOwn(TEXTS, requestedLanguage) ? requestedLanguage : "nl";
+const TEXT = TEXTS[LANGUAGE];
+
+document.documentElement.lang = LANGUAGE;
+document.querySelectorAll("[data-text]").forEach(element => { element.textContent = TEXT[element.dataset.text]; });
 
 // Leaflet requests a tile only once, this also retries failed and stalled ones
 L.TileLayer.include({
@@ -133,7 +145,7 @@ L.TileLayer.include({
 const map = L.map("map", { zoomControl: false, maxZoom: 19 });
 L.control.zoom({ position: "topleft" }).addTo(map);
 L.control.scale({ imperial: false }).addTo(map);
-map.attributionControl.addAttribution('Maps: <a href="https://www.vlaanderen.be/digitaal-vlaanderen">Digitaal Vlaanderen</a>, Ferraris and Popp: KBR');
+map.attributionControl.addAttribution(TEXT.credits);
 
 const wms = (service, layers, format = "image/jpeg") => pane =>
   L.tileLayer.wms(`${API}/${service}/wms`, { layers, format, transparent: format === "image/png", tileSize: 512, maxZoom: 19, pane });
@@ -152,7 +164,7 @@ function water(pane) {
   // the popup belongs to the map, because each map move replaces the shapes
   function showName({ latlng, propagatedFrom }) {
     const name = propagatedFrom.feature.properties.NAAM?.trim();
-    const text = name && name !== "nvt" ? name : "Water without a name";
+    const text = name && name !== "nvt" ? name : TEXT.unnamedWater;
     L.popup().setLatLng(latlng).setContent(new Text(text)).openOn(map);
   }
 
@@ -191,32 +203,23 @@ function water(pane) {
 // top to bottom, `frame` marks the maps that the play button shows, `partial` the ones with empty areas
 // `record` is the id of the official data page
 const LAYERS = [
-  { id: "water", name: "Water today", overlay: true, create: water, record: "7C823055-7BBF-4D62-B55E-F85C30D53162",
-    about: "Streams, ditches and ponds from the GRB, the detailed reference map of Flanders. Visible from zoom level 14. Click a shape to see its name." },
-  { id: "map", name: "Map today", create: wmts("GRB", "grb_bsk"), record: "7C823055-7BBF-4D62-B55E-F85C30D53162",
-    about: "The GRB base map, with buildings, parcels, roads, railways and water. It is made for scales from 1:250 to 1:5,000." },
-  { id: "photo", name: "Photo today", frame: true, create: wms("OMWRGBMRVL", "Ortho"), record: "f5304d6d-0dd4-43fd-a726-427af31e8d61",
-    about: "The most recent aerial photos for each part of Flanders, taken in winter, when trees hide less. One pixel is 15 cm on the ground." },
-  { id: "photo1979", name: "Photo 1979-1990", frame: true, create: wms("OKZ", "OKZRGB79_90VL"), record: "d4f733e5-fa8f-4a83-8c58-3c0328027e4e",
-    about: "Color aerial photos from the summers of 1979 to 1990. The exact date is different for each area. One pixel is 1 m on the ground." },
-  { id: "photo1971", name: "Photo 1971", frame: true, create: wms("OKZ", "OKZPAN71VL"), record: "0038bab3-d375-4000-9ee5-8f973385e462",
-    about: "Black and white aerial photos from the summer of 1971. One pixel is 1 m on the ground." },
-  { id: "vandermaelen", name: "Vandermaelen c. 1850", create: wms("HISTCART", "vandermaelen"), record: "93795cd6-66d3-4310-83b2-5443adfee403",
-    about: "Topographic map of Belgium at 1:20,000 by the Brussels cartographer Philippe Vandermaelen, made from 1846 to 1854." },
-  { id: "popp", name: "Popp 1842-1879", frame: true, partial: true, create: wms("HISTCART", "popp", "image/png"), record: "8f54a85f-4a89-4a58-8bdf-73972a91c30f",
-    about: "Cadastral maps by Philippe-Christian Popp, with the parcels of each municipality at 1:1,250 to 1:5,000. Some areas have no map." },
-  { id: "buurtwegen", name: "Buurtwegen c. 1840", frame: true, create: wms("HISTCART", "abw"), record: "8264f16f-45d2-4eae-bc77-f003c7830b20",
-    about: "Atlas of local roads, made because of the law of 10 April 1841. It recorded which small roads and footpaths were public. Most detail plans are at 1:2,500." },
-  { id: "ferraris", name: "Ferraris 1777", frame: true, create: wms("HISTCART", "ferraris"), record: "2d7382ea-d25c-4fe5-9196-b7ebf2dbe352",
-    about: "Hand-drawn map of the Austrian Netherlands at 1:11,520, made from 1771 to 1778 under General de Ferraris. It is the first systematic large-scale map of what is now Belgium. Positions can be inexact." },
-  { id: "relief", name: "Relief", create: wms("DHMV", "DHMV_II_HILL_25cm"), record: "be2276f8-21fa-4e51-b4bc-c79eaf8bab81",
-    about: "Shaded ground surface from laser measurements of 2013 to 2015, without buildings and trees. Heights are drawn at twice their size, so old ditches and banks are easier to see." },
+  { id: "water", overlay: true, create: water, record: "7C823055-7BBF-4D62-B55E-F85C30D53162" },
+  { id: "map", create: wmts("GRB", "grb_bsk"), record: "7C823055-7BBF-4D62-B55E-F85C30D53162" },
+  { id: "photo", frame: true, create: wms("OMWRGBMRVL", "Ortho"), record: "f5304d6d-0dd4-43fd-a726-427af31e8d61" },
+  { id: "photo1979", frame: true, create: wms("OKZ", "OKZRGB79_90VL"), record: "d4f733e5-fa8f-4a83-8c58-3c0328027e4e" },
+  { id: "photo1971", frame: true, create: wms("OKZ", "OKZPAN71VL"), record: "0038bab3-d375-4000-9ee5-8f973385e462" },
+  { id: "vandermaelen", create: wms("HISTCART", "vandermaelen"), record: "93795cd6-66d3-4310-83b2-5443adfee403" },
+  { id: "popp", frame: true, partial: true, create: wms("HISTCART", "popp", "image/png"), record: "8f54a85f-4a89-4a58-8bdf-73972a91c30f" },
+  { id: "buurtwegen", frame: true, create: wms("HISTCART", "abw"), record: "8264f16f-45d2-4eae-bc77-f003c7830b20" },
+  { id: "ferraris", frame: true, create: wms("HISTCART", "ferraris"), record: "2d7382ea-d25c-4fe5-9196-b7ebf2dbe352" },
+  { id: "relief", create: wms("DHMV", "DHMV_II_HILL_25cm"), record: "be2276f8-21fa-4e51-b4bc-c79eaf8bab81" },
 ];
 
 const help = document.getElementById("help");
-const openHelp = document.getElementById("open-help");
+const links = document.getElementById("links");
 
-const controls = LAYERS.map(({ id, name, frame, partial, overlay, create, record, about }, index) => {
+const controls = LAYERS.map(({ id, frame, partial, overlay, create, record }, index) => {
+  const { name, about } = TEXT.layer[id];
   const pane = map.createPane(`layer-${index}`);
   pane.style.zIndex = 300 - index;
   const layer = create(`layer-${index}`);
@@ -226,8 +229,8 @@ const controls = LAYERS.map(({ id, name, frame, partial, overlay, create, record
   const link = `href="https://metadata.vlaanderen.be/srv/api/records/${record}" target="_blank" rel="noopener"`;
   row.innerHTML = `<div class="fill"></div><span class="name">${name}</span><span class="value"></span>
     <input type="range" min="0" max="100" aria-label="${name} opacity">
-    <a class="info" ${link} title="${about}" aria-label="About ${name}">ⓘ</a>`;
-  help.insertAdjacentHTML("beforeend", `<h3>${name}</h3><p>${about} <a ${link}>Data page</a></p>`);
+    <a class="info" ${link} title="${about}" aria-label="${TEXT.about} ${name}">ⓘ</a>`;
+  help.insertAdjacentHTML("beforeend", `<h3>${name}</h3><p>${about} <a ${link}>${TEXT.dataPage}</a></p>`);
   const [fill, , value, input] = row.children;
 
   function show(percent) {
@@ -258,7 +261,7 @@ const controls = LAYERS.map(({ id, name, frame, partial, overlay, create, record
   });
   input.addEventListener("change", () => { drag = undefined; });
 
-  openHelp.before(row);
+  links.before(row);
   return { id, name, frame, partial, overlay, layer, input, show };
 });
 
@@ -375,11 +378,12 @@ function showTime() {
 
 function setPlaying(playing) {
   play.textContent = playing ? "❚❚" : "▶";
-  play.setAttribute("aria-label", playing ? "Pause" : "Play");
+  play.setAttribute("aria-label", playing ? TEXT.pause : TEXT.play);
 }
 
 function pause() {
   cancelAnimationFrame(animation);
+  animation = undefined;
   setPlaying(false);
 }
 
@@ -395,7 +399,7 @@ function start() {
     if (!waiting) time.value = time.valueAsNumber + (now - previous) / STEP_MS;
     previous = now;
     showTime();
-    if (waiting) year.textContent = "Loading…";
+    if (waiting) year.textContent = TEXT.loading;
 
     if (time.valueAsNumber >= time.max) pause();
     else animation = requestAnimationFrame(tick);
@@ -404,7 +408,8 @@ function start() {
   animation = requestAnimationFrame(tick);
 }
 
-play.addEventListener("click", () => play.getAttribute("aria-label") === "Play" ? start() : pause());
+play.addEventListener("click", () => animation ? pause() : start());
+time.setAttribute("aria-label", TEXT.time);
 time.addEventListener("input", () => { pause(); showTime(); });
 
 const search = document.getElementById("search");
@@ -412,6 +417,9 @@ const place = document.getElementById("place");
 const places = document.getElementById("places");
 const spot = L.circleMarker([0, 0], { pane: "markerPane", radius: 9, color: "#c2185b", weight: 3, fill: false, interactive: false });
 let suggestionTimer;
+
+place.placeholder = TEXT.search;
+place.setAttribute("aria-label", TEXT.search);
 
 async function geolocate(endpoint, count) {
   const response = await fetch(`${API}/geolocation/v4/${endpoint}?c=${count}&q=${encodeURIComponent(place.value)}`);
@@ -438,7 +446,7 @@ async function goToPlace() {
   try {
     const [found] = await geolocate("Location", 1);
     if (!found) {
-      report("Place not found in Flanders or Brussels");
+      report(TEXT.placeNotFound);
       return;
     }
 
@@ -451,7 +459,7 @@ async function goToPlace() {
     place.blur();
   } catch (error) {
     console.error("Search failed", error);
-    report("Search is not available now");
+    report(TEXT.searchFailed);
   }
 }
 
@@ -513,7 +521,17 @@ function loadState() {
   else spot.remove();
 }
 
-openHelp.addEventListener("click", () => help.showModal());
+Object.entries(TEXTS).filter(([id]) => id !== LANGUAGE).forEach(([id, { language }]) => {
+  const link = document.createElement("a");
+  link.href = `?lang=${id}`;
+  link.lang = id;
+  link.textContent = language;
+  // keeps the view, which the hash holds
+  link.addEventListener("click", () => { link.hash = location.hash; });
+  links.append(link);
+});
+
+document.getElementById("open-help").addEventListener("click", () => help.showModal());
 document.addEventListener("keydown", ({ key, target }) => {
   if (key !== "?" || target === place) return;
 
