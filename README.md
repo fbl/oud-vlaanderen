@@ -35,4 +35,4 @@ The page is `docs/index.html`, and its text is in `docs/texts.js`. It uses [Leaf
 
 ## Data
 
-Maps, photos, water and address search come from [Digitaal Vlaanderen](https://www.vlaanderen.be/digitaal-vlaanderen). The Ferraris and Popp maps are from KBR.
+Maps, photos, water and address search come from [Digitaal Vlaanderen](https://www.vlaanderen.be/digitaal-vlaanderen). The Ferraris and Popp maps are from KBR. The topographic maps of 1873, 1904, 1939 and 1969 come from [NGI](https://www.ngi.be).

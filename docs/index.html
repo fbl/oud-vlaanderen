@@ -99,6 +99,8 @@
 
 <script>
 const API = "https://geo.api.vlaanderen.be";
+const NGI = "https://wms.ngi.be/inspire/cartesius/service";
+const NGI_PAGE = "https://ngi.be/case/cartesius/";
 const WATER_MIN_ZOOM = 14;
 const STEP_MS = 4000;
 const HOLD = 0.4; // part of each step that shows one map without a fade
@@ -154,8 +156,8 @@ L.control.zoom({ position: "topleft" }).addTo(map);
 L.control.scale({ imperial: false }).addTo(map);
 map.attributionControl.addAttribution(TEXT.credits);
 
-const wms = (service, layers, format = "image/jpeg") => pane =>
-  L.tileLayer.wms(`${API}/${service}/wms`, { layers, format, transparent: format === "image/png", tileSize: 512, maxZoom: 19, pane });
+const wms = (url, layers, format = "image/jpeg") => pane =>
+  L.tileLayer.wms(url, { layers, format, transparent: format === "image/png", tileSize: 512, maxZoom: 19, pane });
 
 const wmts = (service, layer) => pane =>
   L.tileLayer(`${API}/${service}/wmts?service=WMTS&version=1.0.0&request=GetTile&layer=${layer}&style=&format=image/png&tileMatrixSet=GoogleMapsVL&tileMatrix={z}&tileRow={y}&tileCol={x}`, { maxZoom: 19, pane });
@@ -207,32 +209,39 @@ function water(pane) {
     .on("click", showName);
 }
 
+const record = id => `https://metadata.vlaanderen.be/srv/api/records/${id}`;
+
 // default order from top to bottom, new to old, `frame` marks the maps that the play button shows, `partial` the ones with empty areas
-// `record` is the id of the official data page
+// `page` is the official page about the data
 const LAYERS = [
-  { id: "water", overlay: true, create: water, record: "7C823055-7BBF-4D62-B55E-F85C30D53162" },
-  { id: "map", create: wmts("GRB", "grb_bsk"), record: "7C823055-7BBF-4D62-B55E-F85C30D53162" },
-  { id: "photo", frame: true, create: wms("OMWRGBMRVL", "Ortho"), record: "f5304d6d-0dd4-43fd-a726-427af31e8d61" },
-  { id: "photo1979", frame: true, create: wms("OKZ", "OKZRGB79_90VL"), record: "d4f733e5-fa8f-4a83-8c58-3c0328027e4e" },
-  { id: "photo1971", frame: true, create: wms("OKZ", "OKZPAN71VL"), record: "0038bab3-d375-4000-9ee5-8f973385e462" },
-  { id: "vandermaelen", create: wms("HISTCART", "vandermaelen"), record: "93795cd6-66d3-4310-83b2-5443adfee403" },
-  { id: "popp", frame: true, partial: true, create: wms("HISTCART", "popp", "image/png"), record: "8f54a85f-4a89-4a58-8bdf-73972a91c30f" },
-  { id: "buurtwegen", frame: true, create: wms("HISTCART", "abw"), record: "8264f16f-45d2-4eae-bc77-f003c7830b20" },
-  { id: "ferraris", frame: true, create: wms("HISTCART", "ferraris"), record: "2d7382ea-d25c-4fe5-9196-b7ebf2dbe352" },
-  { id: "relief", create: wms("DHMV", "DHMV_II_HILL_25cm"), record: "be2276f8-21fa-4e51-b4bc-c79eaf8bab81" },
+  { id: "water", overlay: true, create: water, page: record("7C823055-7BBF-4D62-B55E-F85C30D53162") },
+  { id: "map", create: wmts("GRB", "grb_bsk"), page: record("7C823055-7BBF-4D62-B55E-F85C30D53162") },
+  { id: "photo", frame: true, create: wms(`${API}/OMWRGBMRVL/wms`, "Ortho"), page: record("f5304d6d-0dd4-43fd-a726-427af31e8d61") },
+  { id: "photo2000", frame: true, create: wms(`${API}/OMW/wms`, "OMWRGB00_03VL"), page: record("ded85fcf-bf6e-497c-8a89-4896762e04ad") },
+  { id: "photo1979",frame: true, create: wms(`${API}/OKZ/wms`, "OKZRGB79_90VL"), page: record("d4f733e5-fa8f-4a83-8c58-3c0328027e4e") },
+  { id: "photo1971", frame: true, create: wms(`${API}/OKZ/wms`, "OKZPAN71VL"), page: record("0038bab3-d375-4000-9ee5-8f973385e462") },
+  { id: "topo1969", frame: true, create: wms(NGI, "map1969"), page: NGI_PAGE },
+  { id: "topo1939", frame: true, create: wms(NGI, "map1939"), page: NGI_PAGE },
+  { id: "topo1904", frame: true, create: wms(NGI, "map1904"), page: NGI_PAGE },
+  { id: "topo1873", frame: true, create: wms(NGI, "map1873"), page: NGI_PAGE },
+  { id: "vandermaelen",create: wms(`${API}/HISTCART/wms`, "vandermaelen"), page: record("93795cd6-66d3-4310-83b2-5443adfee403") },
+  { id: "popp", frame: true, partial: true, create: wms(`${API}/HISTCART/wms`, "popp", "image/png"), page: record("8f54a85f-4a89-4a58-8bdf-73972a91c30f") },
+  { id: "buurtwegen", frame: true, create: wms(`${API}/HISTCART/wms`, "abw"), page: record("8264f16f-45d2-4eae-bc77-f003c7830b20") },
+  { id: "ferraris", frame: true, create: wms(`${API}/HISTCART/wms`, "ferraris"), page: record("2d7382ea-d25c-4fe5-9196-b7ebf2dbe352") },
+  { id: "relief", create: wms(`${API}/DHMV/wms`, "DHMV_II_HILL_25cm"), page: record("be2276f8-21fa-4e51-b4bc-c79eaf8bab81") },
 ];
 
 const help = document.getElementById("help");
 const links = document.getElementById("links");
 
-const controls = LAYERS.map(({ id, frame, partial, overlay, create, record }, index) => {
+const controls = LAYERS.map(({ id, frame, partial, overlay, create, page }, index) => {
   const { name, about } = TEXT.layer[id];
   const pane = map.createPane(`layer-${index}`);
   const layer = create(`layer-${index}`);
 
   const row = document.createElement("div");
   row.className = "row";
-  const link = `href="https://metadata.vlaanderen.be/srv/api/records/${record}" target="_blank" rel="noopener"`;
+  const link = `href="${page}" target="_blank" rel="noopener"`;
   row.innerHTML = `<div class="fill"></div><span class="name">${name}</span><span class="value"></span>
     <input type="range" min="0" max="100" aria-label="${name} opacity">
     <a class="info" ${link} title="${about}" aria-label="${TEXT.about} ${name}">ⓘ</a>

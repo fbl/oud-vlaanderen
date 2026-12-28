@@ -26,7 +26,7 @@ const TEXTS = {
     loading: "Laden…",
     dataPage: "Datapagina",
     about: "Over",
-    credits: "Kaarten: <a href=\"https://www.vlaanderen.be/digitaal-vlaanderen\">Digitaal Vlaanderen</a>, Ferraris en Popp: KBR",
+    credits: "Kaarten: <a href=\"https://www.vlaanderen.be/digitaal-vlaanderen\">Digitaal Vlaanderen</a>, Ferraris en Popp: KBR, topokaarten: © <a href=\"https://www.ngi.be\">NGI</a>",
     unnamedWater: "Water zonder naam",
     placeNotFound: "Plaats niet gevonden in Vlaanderen of Brussel",
     searchFailed: "Zoeken lukt nu niet, probeer het later opnieuw",
@@ -43,6 +43,10 @@ const TEXTS = {
         name: "Foto vandaag",
         about: "De recentste luchtfoto's van elk deel van Vlaanderen, genomen in de winter, wanneer bomen minder verbergen. Eén pixel is 15 cm op de grond.",
       },
+      photo2000: {
+        name: "Foto 2000-2003",
+        about: "Luchtfoto's in kleur uit de winters van 2000 tot 2003. Eén pixel is 25 cm op de grond.",
+      },
       photo1979: {
         name: "Foto 1979-1990",
         about: "Luchtfoto's in kleur uit de zomers van 1979 tot 1990. De precieze datum verschilt per gebied. Eén pixel is 1 m op de grond.",
@@ -50,6 +54,22 @@ const TEXTS = {
       photo1971: {
         name: "Foto 1971",
         about: "Luchtfoto's in zwart-wit uit de zomer van 1971. Eén pixel is 1 m op de grond.",
+      },
+      topo1969: {
+        name: "Topokaart 1969",
+        about: "Topografische kaart op 1:25.000, volledig nieuw gemaakt vanaf 1949 op basis van luchtfoto's. Toont de laatste uitgave tot 1969, de kaart van een gebied kan dus ouder zijn.",
+      },
+      topo1939: {
+        name: "Topokaart 1939",
+        about: "Topografische kaart op 1:20.000, bijgewerkt na de Eerste Wereldoorlog. Toont de laatste uitgave tot 1939, de kaart van een gebied kan dus ouder zijn.",
+      },
+      topo1904: {
+        name: "Topokaart 1904",
+        about: "Topografische kaart van het Militair Cartografisch Instituut. Gebouwen zijn zwart, tuinen en huizenblokken roze en verharde wegen rood. Toont de laatste uitgave tot 1904, de kaart van een gebied kan dus ouder zijn.",
+      },
+      topo1873: {
+        name: "Topokaart 1873",
+        about: "De eerste topografische kaart van België die officieren op het terrein opmaten, tussen 1860 en 1873. Ze is op 1:20.000 en toont ook hoogtelijnen.",
       },
       vandermaelen: {
         name: "Vandermaelen ca. 1850",
@@ -99,7 +119,7 @@ const TEXTS = {
     loading: "Loading…",
     dataPage: "Data page",
     about: "About",
-    credits: "Maps: <a href=\"https://www.vlaanderen.be/digitaal-vlaanderen\">Digitaal Vlaanderen</a>, Ferraris and Popp: KBR",
+    credits: "Maps: <a href=\"https://www.vlaanderen.be/digitaal-vlaanderen\">Digitaal Vlaanderen</a>, Ferraris and Popp: KBR, topo maps: © <a href=\"https://www.ngi.be\">NGI</a>",
     unnamedWater: "Water without a name",
     placeNotFound: "Place not found in Flanders or Brussels",
     searchFailed: "Search is not available now",
@@ -116,6 +136,10 @@ const TEXTS = {
         name: "Photo today",
         about: "The most recent aerial photos for each part of Flanders, taken in winter, when trees hide less. One pixel is 15 cm on the ground.",
       },
+      photo2000: {
+        name: "Photo 2000-2003",
+        about: "Color aerial photos from the winters of 2000 to 2003. One pixel is 25 cm on the ground.",
+      },
       photo1979: {
         name: "Photo 1979-1990",
         about: "Color aerial photos from the summers of 1979 to 1990. The exact date is different for each area. One pixel is 1 m on the ground.",
@@ -123,6 +147,22 @@ const TEXTS = {
       photo1971: {
         name: "Photo 1971",
         about: "Black and white aerial photos from the summer of 1971. One pixel is 1 m on the ground.",
+      },
+      topo1969: {
+        name: "Topo map 1969",
+        about: "Topographic map at 1:25,000, made completely new from 1949 with aerial photos. Shows the last edition up to 1969, so the map of an area can be older.",
+      },
+      topo1939: {
+        name: "Topo map 1939",
+        about: "Topographic map at 1:20,000, updated after the First World War. Shows the last edition up to 1939, so the map of an area can be older.",
+      },
+      topo1904: {
+        name: "Topo map 1904",
+        about: "Topographic map by the Military Cartographic Institute. Buildings are black, gardens and blocks of houses pink, and paved roads red. Shows the last edition up to 1904, so the map of an area can be older.",
+      },
+      topo1873: {
+        name: "Topo map 1873",
+        about: "The first topographic map of Belgium that officers measured in the field, between 1860 and 1873. It is at 1:20,000 and also shows contour lines.",
       },
       vandermaelen: {
         name: "Vandermaelen c. 1850",
