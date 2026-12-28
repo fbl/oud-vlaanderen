@@ -29,6 +29,7 @@ The page opens at http://localhost:5173/. It needs an internet connection, becau
 
 The page is `docs/index.html`, and its text is in `docs/texts.js`. It uses [Leaflet](https://leafletjs.com/) and has no build step. GitHub Pages serves it from `docs/`, and each push to `main` updates the live site.
 
+- **Change a text:** raise the version in `texts.js?v=` in `docs/index.html` too, else a browser can combine the new page with old texts from its cache.
 - **Add a layer:** add an entry to `LAYERS`, and its name and description to each language in `TEXTS`.
 - **Add a language:** add an entry to `TEXTS`. The link to it appears automatically.
 - **Tile loading:** a failed or stalled tile gets up to 4 attempts. The hidden layers load one by one, after the map is still and the visible layers are complete.
