@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <!-- raise the version with each change of the texts, else a browser can combine this page with old texts from its cache -->
-<script src="texts.js?v=2"></script>
+<script src="texts.js?v=3"></script>
 <style>
   html, body, #map { height: 100%; margin: 0; }
   #map { background: #ece5d3; }
@@ -219,13 +219,13 @@ const LAYERS = [
   { id: "map", create: wmts("GRB", "grb_bsk"), page: record("7C823055-7BBF-4D62-B55E-F85C30D53162") },
   { id: "photo", frame: true, create: wms(`${API}/OMWRGBMRVL/wms`, "Ortho"), page: record("f5304d6d-0dd4-43fd-a726-427af31e8d61") },
   { id: "photo2000", frame: true, create: wms(`${API}/OMW/wms`, "OMWRGB00_03VL"), page: record("ded85fcf-bf6e-497c-8a89-4896762e04ad") },
-  { id: "photo1979",frame: true, create: wms(`${API}/OKZ/wms`, "OKZRGB79_90VL"), page: record("d4f733e5-fa8f-4a83-8c58-3c0328027e4e") },
+  { id: "photo1979", frame: true, create: wms(`${API}/OKZ/wms`, "OKZRGB79_90VL"), page: record("d4f733e5-fa8f-4a83-8c58-3c0328027e4e") },
   { id: "photo1971", frame: true, create: wms(`${API}/OKZ/wms`, "OKZPAN71VL"), page: record("0038bab3-d375-4000-9ee5-8f973385e462") },
   { id: "topo1969", frame: true, create: wms(NGI, "map1969"), page: NGI_PAGE },
   { id: "topo1939", frame: true, create: wms(NGI, "map1939"), page: NGI_PAGE },
   { id: "topo1904", frame: true, create: wms(NGI, "map1904"), page: NGI_PAGE },
   { id: "topo1873", frame: true, create: wms(NGI, "map1873"), page: NGI_PAGE },
-  { id: "vandermaelen",create: wms(`${API}/HISTCART/wms`, "vandermaelen"), page: record("93795cd6-66d3-4310-83b2-5443adfee403") },
+  { id: "vandermaelen", frame: true, create: wms(`${API}/HISTCART/wms`, "vandermaelen"), page: record("93795cd6-66d3-4310-83b2-5443adfee403") },
   { id: "popp", frame: true, partial: true, create: wms(`${API}/HISTCART/wms`, "popp", "image/png"), page: record("8f54a85f-4a89-4a58-8bdf-73972a91c30f") },
   { id: "buurtwegen", frame: true, create: wms(`${API}/HISTCART/wms`, "abw"), page: record("8264f16f-45d2-4eae-bc77-f003c7830b20") },
   { id: "ferraris", frame: true, create: wms(`${API}/HISTCART/wms`, "ferraris"), page: record("2d7382ea-d25c-4fe5-9196-b7ebf2dbe352") },
