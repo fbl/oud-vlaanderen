@@ -54,7 +54,8 @@
   }
 
   #links { display: flex; align-items: center; gap: 12px; height: 30px; padding: 0 12px; border-top: 1px solid #e5dece; }
-  #open-help { flex: 1; padding: 0; border: 0; background: none; color: #1f5f7a; font: inherit; text-align: left; cursor: pointer; }
+  #links button { padding: 0; border: 0; background: none; color: #1f5f7a; font: inherit; cursor: pointer; }
+  #open-help { margin-right: auto; }
   #help {
     box-sizing: border-box; width: min(640px, calc(100% - 24px)); max-height: calc(100% - 48px); padding: 20px 24px;
     border: 0; border-radius: 6px; background: #fbf8f0; color: inherit; font-size: 14px; line-height: 1.5;
@@ -63,6 +64,7 @@
   #help h2 { margin: 0 0 8px; font-size: 18px; }
   #help h3 { margin: 16px 0 0; font-size: 14px; }
   #help p { margin: 4px 0; }
+  #help ul { margin: 0 0 8px; padding-left: 18px; }
   #help form { position: sticky; top: 0; float: right; }
 
   @media (max-width: 600px) {
@@ -81,12 +83,12 @@
 </form>
 <details id="layers" open>
   <summary data-text="layers"></summary>
-  <div id="links"><button id="open-help" data-text="openHelp"></button></div>
+  <div id="links"><button id="open-help" data-text="openHelp"></button><button id="reset" data-text="reset"></button></div>
 </details>
 <dialog id="help" closedby="any" aria-labelledby="help-title">
   <form method="dialog"><button data-text="close"></button></form>
   <h2 id="help-title">Oud Vlaanderen</h2>
-  <p data-text="intro"></p>
+  <ul id="features"></ul>
   <p><span data-text="contact"></span> <a href="mailto:fbollaert@gmail.com">fbollaert@gmail.com</a></p>
 </dialog>
 <div id="timeline">
@@ -111,6 +113,7 @@ const TEXT = TEXTS[LANGUAGE];
 
 document.documentElement.lang = LANGUAGE;
 document.querySelectorAll("[data-text]").forEach(element => { element.textContent = TEXT[element.dataset.text]; });
+document.getElementById("features").innerHTML = TEXT.features.map(feature => `<li>${feature}</li>`).join("");
 
 // Leaflet requests a tile only once, this also retries failed and stalled ones
 L.TileLayer.include({
@@ -579,6 +582,11 @@ Object.entries(TEXTS).filter(([id]) => id !== LANGUAGE).forEach(([id, { language
 });
 
 document.getElementById("open-help").addEventListener("click", () => help.showModal());
+// an empty hash loads the default state, and the back button undoes it
+document.getElementById("reset").addEventListener("click", () => {
+  search.reset();
+  location.hash = "";
+});
 document.addEventListener("keydown", ({ key, target }) => {
   if (key !== "?" || target === place) return;
 

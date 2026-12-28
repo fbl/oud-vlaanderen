@@ -8,7 +8,8 @@ A web map that compares historical maps and aerial photos of Heusden (Destelberg
 
 - **Layers:** drag a row to change its opacity. The other visible layer goes up when you drag one down.
 - **Order:** drag the ⠿ grip of a row, or use the up and down keys on it. The top layer is also on top on the map. Play stays chronological.
-- **Help:** press `?` for a description of each layer. The ⓘ link in a row opens the official data page (in Dutch).
+- **Help:** press `?` for the features and a description of each layer. The ⓘ link in a row opens the official data page (in Dutch).
+- **Reset:** goes back to the first view, layers and order. The back button of the browser undoes it.
 - **Language:** Dutch by default. The link below the layers changes to English (`?lang=en`).
 - **Water:** click a stream or pond to see its name. The layer is visible from zoom level 14.
 - **Play:** fades through the maps from 1777 to today. Popp is skipped where it has no content.

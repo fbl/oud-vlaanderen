@@ -1,4 +1,4 @@
-// all visible text per language, `layers` has the ids of `LAYERS` as keys
+// all visible text per language, `layer` has the ids of `LAYERS` as keys
 const TEXTS = {
   nl: {
     language: "Nederlands",
@@ -7,7 +7,18 @@ const TEXTS = {
     openHelp: "Over de layers (?)",
     close: "Sluiten",
     move: "Volgorde veranderen",
-    intro: "Sleep over een layer om de opacity te veranderen. Sleep aan ⠿ om de volgorde te veranderen, de bovenste layer ligt ook bovenaan op de kaart.Druk op ▶ om de kaarten van 1777 tot vandaag in elkaar te laten overgaan. De ⓘ-links openen de officiële datapagina.",
+    reset: "Reset",
+    features: [
+      "Opacity: sleep naar links of rechts over de naam van een layer. Zo vergelijk je twee kaarten.",
+      "Volgorde: sleep aan ⠿, of gebruik de pijltjes omhoog en omlaag. De bovenste layer ligt ook bovenaan op de kaart.",
+      "Afspelen: druk op ▶ om de kaarten van 1777 tot vandaag in elkaar te laten overgaan, of sleep zelf over de tijdlijn.",
+      "Zoeken: typ een adres of plaats in Vlaanderen of Brussel. Een cirkel duidt de plek aan.",
+      "Delen: de link in de adresbalk onthoudt de plek, de layers en de volgorde. Kopieer hem om te delen of te bewaren.",
+      "Reset: zet de kaart, de layers en de volgorde terug zoals in het begin. Met de terugknop van je browser maak je dat ongedaan.",
+      "Taal: kies Nederlands of Engels onder de layers.",
+      "Info: ⓘ opent de officiële datapagina van een layer.",
+      "Help: de toets ? opent en sluit deze pagina.",
+    ],
     contact: "Vragen of opmerkingen? Mail Frankie Bollaert:",
     time: "Tijd",
     play: "Afspelen",
@@ -69,7 +80,18 @@ const TEXTS = {
     openHelp: "About the layers (?)",
     close: "Close",
     move: "Change the order",
-    intro: "Drag a layer row to change its opacity. Drag ⠿ to change the order, the top layer is also on top on the map.Press ▶ to fade through the maps from 1777 to today. The ⓘ links open the official data page (in Dutch).",
+    reset: "Reset",
+    features: [
+      "Opacity: drag left or right on the name of a layer. This lets you compare two maps.",
+      "Order: drag ⠿, or use the up and down keys on it. The top layer is also on top on the map.",
+      "Play: press ▶ to fade through the maps from 1777 to today, or drag the timeline yourself.",
+      "Search: type an address or place in Flanders or Brussels. A circle marks the spot.",
+      "Share: the link in the address bar holds the place, the layers and the order. Copy it to share or keep it.",
+      "Reset: puts the map, the layers and the order back to the start. The back button of your browser undoes it.",
+      "Language: choose Dutch or English below the layers.",
+      "Info: ⓘ opens the official data page of a layer (in Dutch).",
+      "Help: the ? key opens and closes this page.",
+    ],
     contact: "Questions or remarks? Mail Frankie Bollaert:",
     time: "Time",
     play: "Play",
