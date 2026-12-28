@@ -1,4 +1,4 @@
-# Heusden through time
+# Oud Vlaanderen
 
 A web map that compares historical maps and aerial photos of Heusden (Destelbergen, Belgium) with the map of today. The maps go from Ferraris (1777) to the most recent aerial photo, and there is also a relief layer and a water layer.
 
